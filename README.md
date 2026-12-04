@@ -69,3 +69,5 @@ Note: `.biometryAny` accepts any enrolled biometric. If your threat model needs 
 25. **Forgetting the shared access group for app extensions.** A widget, share extension, or other app extension runs in its own process and cannot read the main app's Keychain items unless both targets use the same access group. Add the shared access group to both targets, and store only the items the extension genuinely needs there.
 
 26. **Keeping a long-lived secret with no rotation plan.** A refresh token or API key saved once and never rotated stays valid for as long as it lives, so a leaked copy keeps working until someone notices. Rotate refresh tokens on use where the backend supports it, and give long-lived secrets an expiry and a renewal path, so a stolen secret stops working on its own.
+
+27. **Storing the same secret under two key names.** Saving one token under two different keys means a rotation or delete has to touch both, and sooner or later one of them is missed, leaving a stale copy that still works. Keep one key per secret, and if two features need the same secret, have both read the one item instead of saving a second copy.
