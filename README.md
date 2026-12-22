@@ -80,3 +80,5 @@ Note: `.biometryAny` accepts any enrolled biometric. If your threat model needs 
 30. **Storing the user password instead of a token.** Saving the actual password means a leaked item hands over the full account, and the password often works on other services too. Save a revocable token from the backend instead, so a leaked or stale item can be cut off on the server without forcing a password change.
 
 31. **Copying a secret to the pasteboard.** Putting a token or recovery key on the general pasteboard so the user can paste it somewhere leaves it readable by other apps and sitting there long after the paste. Keep secrets out of the pasteboard, and if a code must be copied, clear it again right after use and say in the app that it was copied.
+
+32. **Showing a secret on screen after reading it.** A recovery key or token shown in full can be caught in a screenshot, a screen recording, or the app switcher snapshot, long after the Keychain did its job. Keep secrets masked by default, reveal one only on a deliberate tap, and hide it again when the user leaves the screen or the app moves to the background.
